@@ -1,0 +1,110 @@
+.app-layout {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content {
+    flex: 1;
+}
+
+.navbar {
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.navbar-container {
+    max-width: var(--max-content-width);
+    margin: 0 auto;
+    padding: 16px 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar-brand {
+    color: var(--color-primary-text);
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.hero {
+    background: linear-gradient(
+        135deg,
+        var(--color-surface),
+        var(--color-background)
+    );
+
+    padding: 80px 24px;
+    text-align: center;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.2;
+    margin-bottom: 16px;
+}
+
+.hero p {
+    color: var(--color-text-muted);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.welcome-section {
+    max-width: var(--max-content-width);
+    margin: 0 auto;
+    padding: 64px 24px;
+    text-align: center;
+}
+
+.welcome-section h2 {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    margin-bottom: 12px;
+}
+
+.welcome-section p {
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.footer {
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+    padding: 24px;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+.footer p:first-child {
+    color: var(--color-primary-text);
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .navbar-container {
+        padding: 12px 16px;
+    }
+
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+
+    .hero {
+        padding: 48px 16px;
+    }
+
+    .welcome-section {
+        padding: 24px 16px;
+    }
+
+    .footer {
+        padding: 16px;
+    }
+}

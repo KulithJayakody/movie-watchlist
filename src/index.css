@@ -1,0 +1,43 @@
+:root {
+    --color-background: #0F1117;
+    --color-surface: #181B24;
+    --color-card: #222633;
+    --color-primary: #E50914;
+    --color-primary-text: #FF4650;
+    --color-text: #F5F5F5;
+    --color-text-muted: #A1A1AA;
+    --color-border: #303442;
+    --color-success: #22C55E;
+    --color-warning: #F59E0B;
+
+    --max-content-width: 1200px;
+    --border-radius: 8px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
