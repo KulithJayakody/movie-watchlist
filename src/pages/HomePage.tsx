@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import type { Movie } from "../types/movie";
 import { fetchMovies } from "../services/movieService";
+import MovieGrid from "../components/MovieGrid";
 
 function HomePage() {
   const [movies, setMovies] = useState<Movie[]>([]);
@@ -57,28 +58,23 @@ function HomePage() {
       <section className="movie-section">
         <h2>Movie Collection</h2>
 
-        {isLoading && <p>Loading movies...</p>}
+        {isLoading && <p role="status">Loading movies...</p>}
 
-        {error && <p className="error-message">{error}</p>}
+        {!isLoading && error !== null && (
+          <p className="error-message" role="alert">
+            Unable to load movies: {error}
+          </p>
+        )}
 
-        {!isLoading && !error && movies.length === 0 && <p>No movies found.</p>}
+        {!isLoading && error === null && movies.length === 0 && (
+          <p>No movies found.</p>
+        )}
 
-        {!isLoading && !error && movies.length > 0 && (
+        {!isLoading && error === null && movies.length > 0 && (
           <div>
             <p>{movies.length} movies available</p>
-            <div className="movie-list">
-              {movies.map((movie) => (
-                <article className="movie-list-item" key={movie.id}>
-                  <h3>{movie.title}</h3>
 
-                  <p>
-                    {movie.releaseYear} · {movie.genre}
-                  </p>
-
-                  <p>Status: {movie.status}</p>
-                </article>
-              ))}
-            </div>
+            <MovieGrid movies={movies} />
           </div>
         )}
       </section>
